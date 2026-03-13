@@ -5,6 +5,7 @@ stages:
   - migrate
   - publish
   - deploy
+  - e2e
 
 # ─── VARIABLES ───────────────────────────────────────────────────────────────
 variables:
@@ -110,3 +111,12 @@ deploy:
   environment:
     name: production
     url: http://bankingapp-alb-482506232.eu-central-1.elb.amazonaws.com
+
+# ─── E2E TESTS ───────────────────────────────────────────────────────────────
+e2e:
+  stage: e2e
+  trigger:
+    project: group-117203211/testautomation
+    branch: main
+  only:
+    - prod
