@@ -76,7 +76,7 @@ publish:
     - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
 
     - echo "Building Docker image..."
-    - docker build -t $ECR_REPOSITORY:$IMAGE_TAG .
+    - docker build -t $ECR_REPOSITORY:$IMAGE_TAG ./Voyage.API
     - docker tag $ECR_REPOSITORY:$IMAGE_TAG $ECR_REPOSITORY:latest
 
     - echo "Pushing image to ECR..."
