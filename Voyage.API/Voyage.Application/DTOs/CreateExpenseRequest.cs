@@ -10,7 +10,6 @@ namespace Voyager.Application.DTOs
     {
         public string categoryName { get; set; } = "";
         public double amount { get; set; }
-        public DateTime date { get; set; }
-        public string note { get; set; } = "";
+        
     }
 }
