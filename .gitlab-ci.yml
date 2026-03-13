@@ -54,7 +54,7 @@ migrate:
     - echo "Installing EF Core tools..."
     - dotnet tool install --global dotnet-ef || true
     - export PATH="$PATH:$HOME/.dotnet/tools"
-
+    - dotnet restore $SOLUTION_PATH 
     - echo "Running database migrations..."
     - dotnet ef database update
         --project $PERSISTANCE_PROJECT
