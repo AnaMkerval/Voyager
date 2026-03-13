@@ -15,6 +15,7 @@ namespace Voyager.Application.ServiceInterfaces
         Task<TripBudgetDetailsDto> GetTripDetailsAsync(Guid userId, Guid tripId);
         Task UpdateTripCategoryBudgetsAsync(Guid userId, Guid tripId, UpdateTripCategoriesRequest request);
         Task<Guid> AddExpenseAsync(Guid userId, Guid tripId, CreateExpenseRequest request);
+        Task DeleteTripAsync(Guid userId, Guid tripId);
 
     }
 }
