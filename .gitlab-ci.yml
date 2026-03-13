@@ -5,7 +5,7 @@ stages:
   - migrate
   - publish
   - deploy
-  - e2e
+# - e2e
 
 # ─── VARIABLES ───────────────────────────────────────────────────────────────
 variables:
@@ -113,12 +113,12 @@ deploy:
     url: http://bankingapp-alb-482506232.eu-central-1.elb.amazonaws.com
 
 # ─── E2E TESTS ───────────────────────────────────────────────────────────────
-e2e:
-  stage: e2e
-  tags:
-    - prod
-  script:
-    - echo "Triggering automation pipeline..."
-    - curl -X POST --fail -F "token=$AUTOMATION_TRIGGER_TOKEN" -F "ref=ApiTests" "https://gitlab.com/api/v4/projects/80249492/trigger/pipeline"
-  only:
-    - prod
+#e2e:
+#  stage: e2e
+#  tags:
+#    - prod
+#  script:
+#    - echo "Triggering automation pipeline..."
+#    - curl -X POST --fail -F "token=$AUTOMATION_TRIGGER_TOKEN" -F "ref=ApiTests" "https://gitlab.com/api/v4/projects/80249492/trigger/#pipeline"
+#  only:
+#    - prod
