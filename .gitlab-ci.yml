@@ -115,8 +115,14 @@ deploy:
 # ─── E2E TESTS ───────────────────────────────────────────────────────────────
 e2e:
   stage: e2e
-  trigger:
-    project: group-117203211/testautomation
-    branch: main
+  tags:
+    - prod
+  script:
+    - echo "Triggering automation pipeline..."
+    - curl -X POST
+        --fail
+        -F token=$AUTOMATION_TRIGGER_TOKEN
+        -F ref=ApiTests
+        "https://gitlab.com/api/v4/projects/group-117203211%2Ftestautomation/trigger/pipeline"
   only:
     - prod
