@@ -63,8 +63,8 @@ builder.Services.AddScoped<ExceptionMiddleware>();
 builder.Services.AddScoped<UserContextMiddleware>();
 
 
-
-
+var app = builder.Build();
+using (var scope = app.Services.CreateScope())
 
 if (app.Environment.IsDevelopment())
 {
