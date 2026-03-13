@@ -22,8 +22,8 @@ build:
     - prod
   script:
     - echo "Building .NET project..."
-    - dotnet restore Voyager.csproj
-    - dotnet build Voyager.csproj --configuration Release --no-restore
+    - dotnet restore Voyage.API.sln
+    - dotnet build Voyage.API.sln --configuration Release --no-restore
   only:
     - prod
     - dev
@@ -35,7 +35,7 @@ test:
     - prod
   script:
     - echo "Running tests..."
-    - dotnet test --configuration Release --no-build --verbosity normal
+    - dotnet test Voyage.API.sln --configuration Release --no-build --verbosity normal
   only:
     - prod
     - dev
@@ -55,9 +55,10 @@ migrate:
  
     - echo "Running database migrations..."
     - dotnet ef database update
-        --project Voyager.csproj
-        --configuration Release
-        --connection "Server=bankingapp-mssql.cz88kuw8ks0z.eu-central-1.rds.amazonaws.com,1433;Database=VoyagerDb;User Id=sa;Password=DevPass123;TrustServerCertificate=True"
+      --project Voyage.Persistance/Voyage.Persistance.csproj
+      --startup-project Voyage.API/Voyage.API.csproj
+      --configuration Release
+      --connection "Server=bankingapp-mssql.cz88kuw8ks0z.eu-central-1.rds.amazonaws.com,1433;Database=VoyagerDb;User Id=sa;Password=DevPass123;TrustServerCertificate=True"
  
     - echo "Migrations complete."
   only:
