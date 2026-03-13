@@ -63,15 +63,16 @@ builder.Services.AddScoped<ExceptionMiddleware>();
 builder.Services.AddScoped<UserContextMiddleware>();
 
 
-
-
-
 var app = builder.Build();
-using (var scope = app.Services.CreateScope())
+
+/*
+if (app.Environment.IsDevelopment())
 {
+    using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<VoyageDbContext>();
     db.Database.Migrate();
 }
+*/
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -80,7 +81,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseMiddleware<UserContextMiddleware>();
