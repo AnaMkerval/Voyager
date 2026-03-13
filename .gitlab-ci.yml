@@ -1,0 +1,112 @@
+# ─── VOYAGER BACKEND CI/CD PIPELINE ─────────────────────────────────────────
+stages:
+  - build
+  - test
+  - migrate
+  - publish
+  - deploy
+
+# ─── VARIABLES ───────────────────────────────────────────────────────────────
+variables:
+  AWS_REGION: "eu-central-1"
+  ECR_REGISTRY: "565083285496.dkr.ecr.eu-central-1.amazonaws.com"
+  ECR_REPOSITORY: "565083285496.dkr.ecr.eu-central-1.amazonaws.com/bankingapp-backend"
+  ECS_CLUSTER: "bankingapp-cluster"
+  ECS_SERVICE: "bankingapp-backend-service"
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+  SOLUTION_PATH: "Voyage.API/Voyage.API.sln"
+  API_PROJECT: "Voyage.API/Voyage.API/Voyage.API.csproj"
+  PERSISTANCE_PROJECT: "Voyage.API/Voyage.Persistance/Voyage.Persistance.csproj"
+
+# ─── BUILD ───────────────────────────────────────────────────────────────────
+build:
+  stage: build
+  tags:
+    - prod
+  script:
+    - echo "Building .NET solution..."
+    - dotnet restore $SOLUTION_PATH
+    - dotnet build $SOLUTION_PATH --configuration Release --no-restore
+  only:
+    - prod
+    - dev
+
+# ─── TEST ────────────────────────────────────────────────────────────────────
+test:
+  stage: test
+  tags:
+    - prod
+  script:
+    - echo "Running tests..."
+    - dotnet test $SOLUTION_PATH --configuration Release --no-build --verbosity normal
+  only:
+    - prod
+    - dev
+
+# ─── MIGRATE ─────────────────────────────────────────────────────────────────
+# Runs EF migrations directly against RDS before deploying
+# If migrations fail the pipeline stops — new container is never launched
+migrate:
+  stage: migrate
+  tags:
+    - prod
+  script:
+    - echo "Installing EF Core tools..."
+    - dotnet tool install --global dotnet-ef || true
+    - export PATH="$PATH:$HOME/.dotnet/tools"
+
+    - echo "Running database migrations..."
+    - dotnet ef database update
+        --project $PERSISTANCE_PROJECT
+        --startup-project $API_PROJECT
+        --configuration Release
+        --connection "Server=bankingapp-mssql.cz88kuw8ks0z.eu-central-1.rds.amazonaws.com,1433;Database=VoyagerDb;User Id=sa;Password=DevPass123;TrustServerCertificate=True"
+
+    - echo "Migrations complete."
+  only:
+    - prod
+
+# ─── PUBLISH TO ECR ──────────────────────────────────────────────────────────
+publish:
+  stage: publish
+  tags:
+    - prod
+  script:
+    - echo "Logging into ECR..."
+    - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+
+    - echo "Building Docker image..."
+    - docker build -t $ECR_REPOSITORY:$IMAGE_TAG .
+    - docker tag $ECR_REPOSITORY:$IMAGE_TAG $ECR_REPOSITORY:latest
+
+    - echo "Pushing image to ECR..."
+    - docker push $ECR_REPOSITORY:$IMAGE_TAG
+    - docker push $ECR_REPOSITORY:latest
+  only:
+    - prod
+
+# ─── DEPLOY TO ECS ───────────────────────────────────────────────────────────
+deploy:
+  stage: deploy
+  tags:
+    - prod
+  script:
+    - echo "Deploying to ECS..."
+    - aws ecs update-service
+        --cluster $ECS_CLUSTER
+        --service $ECS_SERVICE
+        --force-new-deployment
+        --region $AWS_REGION
+
+    - echo "Waiting for deployment to stabilise..."
+    - aws ecs wait services-stable
+        --cluster $ECS_CLUSTER
+        --services $ECS_SERVICE
+        --region $AWS_REGION
+
+    - echo "Deployment complete."
+  only:
+    - prod
+  environment:
+    name: production
+    url: http://bankingapp-alb-482506232.eu-central-1.elb.amazonaws.com
