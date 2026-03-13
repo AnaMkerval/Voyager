@@ -245,5 +245,24 @@ namespace Voyager.Application.Services
         }
         private static BudgetStatus ComputeBudgetStatus(decimal budget, decimal spent)
     => spent > budget ? BudgetStatus.Exceeded : BudgetStatus.OnPlan;
+
+
+
+        public async Task DeleteTripAsync(Guid userId, Guid tripId)
+        {
+            await _userService.GetOrCreateAsync(userId);
+
+            var trip = await _tripRepo.GetByIdAsync(tripId);
+
+            if (trip == null || trip.UserId != userId)
+                throw new VoyagerExceptions("Trip not found.", "TRIP_NOT_FOUND", HttpStatusCode.NotFound);
+
+            _tripRepo.Remove(trip);
+
+            await _tripRepo.SaveChangesAsync();
+        }
     }
+
+
+
 }

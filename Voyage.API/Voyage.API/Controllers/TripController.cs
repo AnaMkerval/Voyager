@@ -55,5 +55,11 @@ namespace Voyager.API.Controllers
             var id = await _tripService.AddExpenseAsync(CurrentUserId, tripId, request);
             return Ok(new { id });
         }
+        [HttpDelete("{tripId:guid}")]
+        public async Task<IActionResult> DeleteTrip([FromRoute] Guid tripId)
+        {
+            await _tripService.DeleteTripAsync(CurrentUserId, tripId);
+            return NoContent();
+        }
     }
 }
