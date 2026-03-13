@@ -81,6 +81,28 @@ namespace Voyager.Application.Services
                 var spent = t.Expenses.Sum(e => e.Amount);
                 var st = ComputeStatus(t.StartDateUtc, t.EndDateUtc, now);
                 var budgetStatus = ComputeBudgetStatus(t.Budget, spent);
+
+                var spentByCategory = t.Expenses
+                    .GroupBy(e => e.CategoryName)
+                    .ToDictionary(g => g.Key, g => g.Sum(x => x.Amount));
+
+                var categories = t.Categories
+                    .OrderBy(c => (int)c.Name)
+                    .Select(c =>
+                    {
+                        spentByCategory.TryGetValue(c.Name, out var categorySpent);
+
+                        return new TripCtegoryDto
+                        {
+                            name = c.Name.ToString(),
+                            icon = c.Icon,
+                            colorHex = c.ColorHex,
+                            budgetAmount = (double)c.BudgetAmount,
+                            spentAmount = (double)categorySpent
+                        };
+                    })
+                    .ToList();
+
                 return new TripBudgetListItemDto
                 {
                     id = t.Id,
@@ -91,7 +113,8 @@ namespace Voyager.Application.Services
                     budget = (double)t.Budget,
                     spent = (double)spent,
                     budgetStatus = budgetStatus,
-                    status = st
+                    status = st,
+                    categories = categories
                 };
             });
 
