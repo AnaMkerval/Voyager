@@ -197,8 +197,11 @@ namespace Voyager.Application.Services
                 throw new VoyagerExceptions("Trip not found.", "TRIP_NOT_FOUND", HttpStatusCode.NotFound);
 
             var status = ComputeStatus(trip.StartDateUtc, trip.EndDateUtc, DateTime.UtcNow);
-            if (status == TripStatus.Completed)
-                throw new VoyagerExceptions("Cannot add expenses to a completed trip.", "CANNOT_ADD_EXPENSE_COMPLETED", HttpStatusCode.Conflict);
+
+            if (status != TripStatus.Ongoing)
+                throw new VoyagerExceptions("Expenses Can be Added to Only Ongoing.", "CANNOT_ADD_EXPENSE", HttpStatusCode.Conflict);
+
+
 
             var category = ParseCategoryName(request.categoryName);
 
