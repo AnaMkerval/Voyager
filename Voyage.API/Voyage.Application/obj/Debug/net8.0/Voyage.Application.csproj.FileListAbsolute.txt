@@ -1,0 +1,16 @@
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\bin\Debug\net8.0\Voyage.Application.deps.json
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\bin\Debug\net8.0\Voyage.Application.dll
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\bin\Debug\net8.0\Voyage.Application.pdb
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\bin\Debug\net8.0\Voyage.Domain.dll
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\bin\Debug\net8.0\Voyage.Domain.pdb
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.csproj.AssemblyReference.cache
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.AssemblyInfoInputs.cache
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.AssemblyInfo.cs
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.sourcelink.json
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.A.F2FCBF06.Up2Date
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.dll
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\refint\Voyage.Application.dll
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\Voyage.Application.pdb
+C:\Users\Lenovo\source\TBCRepo\Voyage\Voyage.API\Voyage.Application\obj\Debug\net8.0\ref\Voyage.Application.dll
