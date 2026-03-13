@@ -22,5 +22,6 @@ namespace Voyager.Application.DTOs
         public BudgetStatus budgetStatus { get; set; }
 
         public TripStatus status { get; set; }
+        public List<TripCtegoryDto> categories { get; set; } = new();
     }
 }
