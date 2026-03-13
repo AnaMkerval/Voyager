@@ -55,6 +55,9 @@ migrate:
     - dotnet tool install --global dotnet-ef || true
     - export PATH="$PATH:$HOME/.dotnet/tools"
 
+    - echo "Restoring NuGet packages..."
+    - dotnet restore $SOLUTION_PATH
+
     - echo "Running database migrations..."
     - dotnet ef database update
         --project $PERSISTANCE_PROJECT
