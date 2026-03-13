@@ -237,8 +237,8 @@ namespace Voyager.Application.Services
                 TripId = trip.Id,
                 CategoryName = category,
                 Amount = (decimal)request.amount,
-                DateUtc = EnsureUtc(request.date),
-                Note = request.note ?? ""
+                DateUtc = DateTime.UtcNow,
+                Note = ""
             };
 
             await _expenseRepo.AddAsync(expense);
